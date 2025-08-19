@@ -1,0 +1,37 @@
+services:
+  # Backend API Service
+  - type: web
+    name: trading-terminal-backend
+    env: node
+    repo: https://github.com/EFTtrading/nextjs-trading-terminal
+    branch: main
+    rootDir: src/backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    region: ohio
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: POLYGON_API_KEY
+        value: kjZ4aLJbqHsEhWGOjWMBthMvwDLKd4wf
+
+  # Frontend Next.js Service  
+  - type: web
+    name: trading-terminal-frontend
+    env: node
+    repo: https://github.com/EFTtrading/nextjs-trading-terminal
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    region: ohio
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_POLYGON_API_KEY
+        value: kjZ4aLJbqHsEhWGOjWMBthMvwDLKd4wf
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://trading-terminal-backend.onrender.com
