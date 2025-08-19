@@ -5,7 +5,7 @@ services:
     env: node
     repo: https://github.com/EFTtrading/nextjs-trading-terminal
     branch: main
-    rootDir: src/backend
+    rootDir: backend
     buildCommand: npm install
     startCommand: npm start
     plan: free
@@ -35,3 +35,4 @@ services:
         value: kjZ4aLJbqHsEhWGOjWMBthMvwDLKd4wf
       - key: NEXT_PUBLIC_API_BASE_URL
         value: https://trading-terminal-backend.onrender.com
+
